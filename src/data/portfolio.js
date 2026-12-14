@@ -36,7 +36,7 @@ export const profile = {
    after /f/), or set VITE_FORMSPREE_ID in a .env file / Vercel settings.
    Until then the form clearly says it is not connected yet. */
 export const contactForm = {
-  formspreeId: import.meta.env.VITE_FORMSPREE_ID || ""
+  formspreeId: import.meta.env.VITE_FORMSPREE_ID || "mqpbbarw"
 };
 
 export const navLinks = [
