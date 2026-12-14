@@ -1,0 +1,21 @@
+.edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+.edu-card {
+  position: relative; height: 100%; padding: 2.2rem; border-radius: var(--r-lg); overflow: hidden;
+  background: linear-gradient(160deg, var(--white) 40%, var(--t)); border: 1px solid var(--white); box-shadow: var(--shadow-2);
+}
+.edu-card::after {
+  content: ""; position: absolute; right: -50px; bottom: -50px; width: 190px; height: 190px; border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255,255,255,.9), var(--c) 40%, color-mix(in srgb, var(--c) 70%, var(--navy)));
+  opacity: .9; transform: translateZ(-20px);
+}
+.edu-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.edu-icon { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: var(--navy); color: var(--white); box-shadow: 0 12px 20px -10px rgba(24,36,61,.6); transform: translateZ(40px); }
+.edu-icon svg { width: 26px; height: 26px; }
+.edu-period { font-weight: 700; font-size: .88rem; padding: .35rem .8rem; border-radius: var(--r-pill); background: var(--white); box-shadow: var(--shadow-1); }
+.edu-card h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; max-width: 22rem; }
+.edu-school { color: var(--ink-soft); font-weight: 600; margin-top: .4rem; }
+.edu-score { position: relative; z-index: 1; display: flex; align-items: baseline; gap: .5rem; margin-top: 2rem; transform: translateZ(50px); }
+.edu-score strong { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.4rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; color: var(--ci); }
+.edu-score span { font-weight: 700; color: var(--ink-soft); }
+
+@media (max-width: 760px) { .edu-grid { grid-template-columns: 1fr; } }

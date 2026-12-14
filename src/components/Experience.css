@@ -1,0 +1,63 @@
+.experience { background: linear-gradient(180deg, var(--ivory), var(--sky) 140%); }
+.exp-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+
+.exp-timeline { position: relative; padding-left: 3.4rem; display: grid; gap: 1.4rem; }
+.exp-timeline::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--blue), var(--lavender), var(--coral)); border-radius: 2px; }
+.exp-item { position: relative; }
+.exp-node {
+  position: absolute; left: -3.4rem; top: 1.4rem; width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center; color: var(--white); z-index: 1;
+  background: linear-gradient(145deg, #7E9BFF, var(--blue) 60%, #2C4FD6);
+  box-shadow: inset -3px -4px 8px rgba(24,36,61,.2), 0 10px 18px -8px rgba(65,105,245,.7);
+}
+.exp-item:nth-child(2) .exp-node { background: linear-gradient(145deg, #CBB9FF, var(--lavender) 60%, #7F61E8); box-shadow: inset -3px -4px 8px rgba(24,36,61,.2), 0 10px 18px -8px rgba(165,139,250,.8); }
+.exp-item:nth-child(3) .exp-node { background: linear-gradient(145deg, #FFB2A4, var(--coral) 60%, #E0614C); box-shadow: inset -3px -4px 8px rgba(24,36,61,.2), 0 10px 18px -8px rgba(255,128,107,.8); }
+.exp-node svg { width: 20px; height: 20px; }
+
+.exp-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 1.4rem; align-items: center;
+  padding: 1.5rem; border-radius: var(--r-lg); background: var(--white); border: 1px solid var(--line); box-shadow: var(--shadow-2);
+}
+.exp-type { font-size: .8rem; font-weight: 700; color: var(--blue-ink); }
+.exp-card h3, .achv-card h3 { font-size: var(--fs-h3); font-weight: 700; margin: .25rem 0 .2rem; }
+.exp-org { font-weight: 700; color: var(--navy-2); }
+.exp-desc { color: var(--ink-soft); font-size: .95rem; margin-top: .5rem; }
+.exp-link { display: inline-flex; align-items: center; gap: .3rem; margin-top: .8rem; font-weight: 700; font-size: .9rem; color: var(--blue-ink); }
+.exp-link svg { width: 16px; height: 16px; }
+
+.exp-cert { transform: translateZ(40px) rotate(3deg); transition: transform .5s var(--ease); }
+.exp-card:hover .exp-cert { transform: translateZ(60px) rotate(0); }
+.exp-cert img { border-radius: 10px; box-shadow: var(--shadow-2); aspect-ratio: 4 / 3; object-fit: cover; }
+.cert-placeholder {
+  aspect-ratio: 4 / 3; border-radius: 10px; display: grid; place-items: center; align-content: center; gap: .3rem; text-align: center; padding: .6rem;
+  background: repeating-linear-gradient(135deg, var(--ivory) 0 10px, var(--ivory-2) 10px 20px);
+  border: 1px solid var(--line); box-shadow: var(--shadow-1); color: var(--navy);
+}
+.cert-placeholder svg { width: 28px; height: 28px; color: var(--blue); }
+.cert-placeholder span { font-size: .72rem; font-weight: 700; line-height: 1.25; }
+.cert-placeholder small { font-size: .65rem; color: var(--ink-soft); }
+
+.exp-side { position: sticky; top: 110px; }
+.achv-card {
+  position: relative; padding: 2rem 1.8rem; border-radius: var(--r-lg); overflow: hidden;
+  background: var(--navy); color: var(--ivory); box-shadow: var(--shadow-3);
+}
+.achv-card::before { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -70px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE9A8, var(--yellow) 45%, #E2A929); opacity: .95; }
+.achv-card h3 { color: var(--ivory); }
+.achv-card .exp-type { color: #B9C8FF; }
+.achv-card .exp-desc { color: #C6CCDA; }
+.achv-trophy { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--white); color: #B07D00; margin-bottom: 1.4rem; transform: translateZ(40px); box-shadow: 0 12px 24px -10px rgba(0,0,0,.4); }
+.achv-trophy svg { width: 26px; height: 26px; }
+.achv-rank { position: relative; font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin: .5rem 0 .3rem; transform: translateZ(30px); }
+
+@media (max-width: 960px) {
+  .exp-layout { grid-template-columns: 1fr; }
+  .exp-side { position: static; }
+}
+@media (max-width: 560px) {
+  .exp-timeline { padding-left: 2.8rem; }
+  .exp-timeline::before { left: 17px; }
+  .exp-node { left: -2.8rem; width: 36px; height: 36px; border-radius: 12px; }
+  .exp-card { grid-template-columns: 1fr; }
+  .exp-cert { max-width: 180px; }
+}

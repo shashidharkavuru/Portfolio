@@ -1,0 +1,53 @@
+.beyond { background: var(--navy); color: var(--ivory); overflow: hidden; }
+.beyond h2, .beyond h3 { color: var(--ivory); }
+.beyond .section-sub { color: #B8C0D2; }
+.beyond-kicker { color: #A9BCFF; }
+
+.journey { position: relative; padding: 2rem 0 1rem; }
+.journey-path { position: absolute; left: 0; right: 0; top: 30%; width: 100%; height: 120px; overflow: visible; }
+.journey-path path { fill: none; stroke: rgba(220, 234, 255, .35); stroke-width: 2; stroke-dasharray: 8 10; animation: dash 30s linear infinite; vector-effect: non-scaling-stroke; }
+@keyframes dash { to { stroke-dashoffset: -400; } }
+
+.journey-stages { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.stage {
+  display: grid; justify-items: center; gap: .5rem; padding: 1.2rem .6rem 1.4rem; border-radius: var(--r-lg);
+  color: var(--ivory); text-align: center; transition: background .35s, transform .5s var(--ease);
+  perspective: 600px;
+}
+.stage:nth-child(even) { margin-top: 2.6rem; }
+.stage:hover, .stage.is-active { background: rgba(255,255,255,.06); }
+.stage.is-active { transform: translateY(-6px); }
+.stage-num { font-family: var(--font-display); font-weight: 700; font-size: .85rem; color: #A9B3C7; margin-top: .6rem; }
+.stage-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.2rem, 2.4vw, 1.6rem); letter-spacing: -.02em; }
+.stage.is-active .stage-num { color: var(--c); }
+
+/* Floating CSS-3D objects */
+.stage-obj { position: relative; width: clamp(64px, 9vw, 96px); aspect-ratio: 1; animation: float 5s ease-in-out infinite; animation-delay: var(--d); transition: transform .5s var(--ease), filter .4s; filter: saturate(.75) brightness(.9); }
+.stage.is-active .stage-obj, .stage:hover .stage-obj { filter: none; transform: scale(1.12); }
+@keyframes float { 50% { translate: 0 -12px; } }
+
+.obj-sphere { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #fff, var(--c) 38%, color-mix(in srgb, var(--c) 60%, #000) 100%); box-shadow: 0 24px 30px -14px color-mix(in srgb, var(--c) 70%, transparent); }
+.obj-cube { width: clamp(56px, 7.5vw, 82px); border-radius: 22%; background: linear-gradient(145deg, color-mix(in srgb, var(--c) 50%, white), var(--c) 55%, color-mix(in srgb, var(--c) 65%, #000)); box-shadow: inset -6px -8px 14px rgba(0,0,0,.2), inset 5px 5px 10px rgba(255,255,255,.35), 0 24px 30px -14px color-mix(in srgb, var(--c) 70%, transparent); rotate: 14deg; }
+.obj-torus { border-radius: 50%; border: clamp(14px, 2vw, 20px) solid var(--c); box-shadow: inset 0 -6px 10px rgba(0,0,0,.25), 0 20px 26px -14px color-mix(in srgb, var(--c) 80%, transparent); transform: rotateX(55deg); }
+.stage.is-active .obj-torus, .stage:hover .obj-torus { transform: rotateX(55deg) scale(1.12); }
+.obj-gem { width: clamp(56px, 7.5vw, 82px); background: linear-gradient(135deg, #FFF1C4, var(--c) 50%, #D9A21F); clip-path: polygon(50% 0, 100% 38%, 82% 100%, 18% 100%, 0 38%); filter: drop-shadow(0 18px 14px rgba(255, 214, 107, .35)); }
+
+/* Detail panel */
+.stage-panel {
+  margin-top: 2.4rem; min-height: 190px; border-radius: var(--r-lg); padding: clamp(1.5rem, 3vw, 2.2rem);
+  background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.12);
+}
+.stage-panel-in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.stage-panel-icon { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--c); color: var(--navy); }
+.stage-panel-icon svg { width: 26px; height: 26px; }
+.stage-panel-step { font-size: .85rem; font-weight: 700; color: var(--c); }
+.stage-panel h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin: .2rem 0 .6rem; }
+.stage-panel-text { color: #D3D8E4; max-width: 46rem; font-size: 1.05rem; }
+.stage-panel-example { margin-top: .8rem; font-weight: 600; color: var(--ivory); padding-left: .9rem; border-left: 2px solid var(--c); }
+
+@media (max-width: 700px) {
+  .journey-path { display: none; }
+  .journey-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage:nth-child(even) { margin-top: 0; }
+  .stage-panel-in { grid-template-columns: 1fr; }
+}

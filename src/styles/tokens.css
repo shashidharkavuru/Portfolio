@@ -1,0 +1,55 @@
+/* =====================================================================
+   Design tokens: the single source of truth for colour, type, spacing,
+   radius, shadow and motion. Components use these variables only.
+   ===================================================================== */
+:root {
+  /* Palette */
+  --ivory: #F7F5EF;
+  --ivory-2: #EFECE3;
+  --navy: #18243D;
+  --navy-2: #24324F;
+  --ink-soft: #4B566C;        /* secondary text on ivory (WCAG AA) */
+  --blue: #4169F5;
+  --blue-ink: #2F55DD;        /* blue for small text */
+  --lavender: #A58BFA;
+  --lavender-ink: #6E4FE0;
+  --coral: #FF806B;
+  --coral-ink: #C24A35;
+  --yellow: #FFD66B;
+  --sky: #DCEAFF;
+  --line: #E2DED2;
+  --white: #FFFFFF;
+
+  /* Tinted surfaces per accent (used by cards via data-color) */
+  --tint-blue: #E7EDFF;
+  --tint-lavender: #EFEAFF;
+  --tint-coral: #FFEDE9;
+  --tint-yellow: #FFF5D9;
+  --tint-sky: #DCEAFF;
+  --tint-navy: #E5E8EF;
+
+  /* Typography */
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-hero: clamp(2.6rem, 6.2vw, 5.4rem);
+  --fs-h2: clamp(2.1rem, 4.6vw, 3.6rem);
+  --fs-h3: clamp(1.2rem, 2vw, 1.45rem);
+  --fs-lead: clamp(1.1rem, 1.6vw, 1.3rem);
+
+  /* Spacing & shape */
+  --section-y: clamp(5rem, 10vw, 8.5rem);
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --max: 1240px;
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* Depth: layered shadows give the "dimensional" feel */
+  --shadow-1: 0 1px 2px rgba(24, 36, 61, .06), 0 4px 12px rgba(24, 36, 61, .06);
+  --shadow-2: 0 2px 4px rgba(24, 36, 61, .05), 0 12px 24px rgba(24, 36, 61, .08), 0 30px 60px -20px rgba(24, 36, 61, .18);
+  --shadow-3: 0 4px 8px rgba(24, 36, 61, .06), 0 24px 48px rgba(24, 36, 61, .12), 0 60px 100px -30px rgba(24, 36, 61, .28);
+
+  /* Motion */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}

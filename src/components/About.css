@@ -1,0 +1,44 @@
+.about { overflow: hidden; }
+.about-orb { width: 140px; height: 140px; top: 8%; right: -40px; opacity: .9; }
+.about-ring { width: 120px; height: 120px; bottom: 10%; left: -50px; transform: rotateX(60deg) rotateZ(-20deg); }
+
+.about-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.about-title { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -.045em; }
+.about-lead { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.45; letter-spacing: -.015em; font-weight: 500; }
+.about-text { color: var(--ink-soft); margin-top: 1.2rem; font-size: var(--fs-lead); }
+.about-interests { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem; }
+
+/* Learn / Build / Improve cards */
+.pillars { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; margin-top: clamp(3.5rem, 7vw, 5.5rem); }
+.pillar {
+  --mx: .5; --my: .5;
+  position: relative; height: 100%; padding: 2rem 1.8rem 2.2rem; border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--white), var(--t));
+  border: 1px solid rgba(255,255,255,.9); box-shadow: var(--shadow-2);
+  overflow: hidden; outline-offset: 4px;
+}
+.pillar:hover, .pillar:focus-visible { box-shadow: var(--shadow-3), 0 30px 60px -30px var(--c); }
+.pillar-object { height: 92px; transform: translateZ(50px); }
+.pillar-cube {
+  display: grid; place-items: center; width: 72px; height: 72px; border-radius: 22px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 55%, white), var(--c) 60%, color-mix(in srgb, var(--c) 75%, var(--navy)));
+  color: var(--white);
+  box-shadow: inset -5px -7px 12px rgba(24,36,61,.18), inset 4px 4px 10px rgba(255,255,255,.35), 0 18px 28px -14px var(--c);
+  transform: rotate(-8deg); transition: transform .6s var(--ease);
+}
+.pillar:hover .pillar-cube { transform: rotate(4deg) translateY(-4px); }
+.pillar-cube svg { width: 30px; height: 30px; }
+.pillar-num { position: absolute; top: 1.6rem; right: 1.8rem; font-family: var(--font-display); font-weight: 700; color: var(--ci); opacity: .7; }
+.pillar-word { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; margin: .6rem 0 .6rem; transform: translateZ(30px); }
+.pillar p { color: var(--ink-soft); transform: translateZ(20px); }
+/* Moving glare follows the pointer (vars set by TiltCard) */
+.pillar-glare {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(400px circle at calc(var(--mx) * 100%) calc(var(--my) * 100%), rgba(255,255,255,.65), transparent 45%);
+}
+.pillar:hover .pillar-glare { opacity: 1; }
+
+@media (max-width: 900px) {
+  .about-grid, .pillars { grid-template-columns: 1fr; }
+  .about-orb { width: 80px; height: 80px; top: 2%; right: -30px; }
+}
