@@ -19,14 +19,14 @@ export const profile = {
   location: "Hyderabad, Telangana, India",
 
   // 1. Put your photo in /public (e.g. public/profile.jpg) and set "/profile.jpg"
-  photo: "",
+  photo:  "/profile.jpg",
   // 2. Put your résumé in /public (e.g. public/resume.pdf) and set "/resume.pdf"
   resume: "",
   // 3. Your email (shown in Contact; "" hides it)
-  email: "",
+  email: "shashidharkavuru@gmail.com",
 
   links: {
-    github: "https://github.com/dharshashi641-web",
+    github: "https://github.com/shashidharkavuru",
     linkedin: "https://www.linkedin.com/in/kavuru-shashidhar-820439337/"
   }
 };
